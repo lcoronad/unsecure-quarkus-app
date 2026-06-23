@@ -1,4 +1,4 @@
-package com.example;
+package com.redhat.consulting;
 
 import jakarta.ws.rs.GET;
 import jakarta.ws.rs.Path;
@@ -18,7 +18,7 @@ public class UserResource {
         StringBuilder output = new StringBuilder();
         try {
             String command = "ping -c 1 " + ip;
-            Process p = Runtime.getRuntime().exec(command);
+            Process p = Runtime.getRuntime().exec(command); //Revisar
             p.waitFor();
             
             BufferedReader reader = new BufferedReader(new InputStreamReader(p.getInputStream()));
