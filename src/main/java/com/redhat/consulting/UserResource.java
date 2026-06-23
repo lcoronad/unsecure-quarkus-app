@@ -7,7 +7,7 @@ import java.io.BufferedReader;
 import java.io.InputStreamReader;
 
 /**
- * Clase
+ * Clase anotada
  **/
 @Path("/util")
 public class UserResource {
