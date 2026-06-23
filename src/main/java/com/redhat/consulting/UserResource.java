@@ -6,6 +6,9 @@ import jakarta.ws.rs.QueryParam;
 import java.io.BufferedReader;
 import java.io.InputStreamReader;
 
+/**
+ * Clase
+ **/
 @Path("/util")
 public class UserResource {
 
@@ -14,8 +17,6 @@ public class UserResource {
     public String pingHost(@QueryParam("ip") String ip) {
         StringBuilder output = new StringBuilder();
         try {
-            // CRÍTICO (CWE-78 - Inyección de comandos del OS):
-            // Si el usuario envía "8.8.8.8; cat /etc/passwd", ejecutará el segundo comando.
             String command = "ping -c 1 " + ip;
             Process p = Runtime.getRuntime().exec(command);
             p.waitFor();
