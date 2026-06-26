@@ -17,8 +17,8 @@ public class UserResource {
     public String pingHost(@QueryParam("ip") String ip) {
         StringBuilder output = new StringBuilder();
         try {
-            String command = "ping -c 1 " + ip;
-            Process p = Runtime.getRuntime().exec(command); //Revisar
+            // Intentionally vulnerable: user input concatenated into shell command (CWE-78)
+            Process p = Runtime.getRuntime().exec("ping -c 1 " + ip);
             p.waitFor();
             
             BufferedReader reader = new BufferedReader(new InputStreamReader(p.getInputStream()));
