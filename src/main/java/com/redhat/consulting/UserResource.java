@@ -1,4 +1,4 @@
-package com.example;
+package com.redhat.consulting;
 
 import jakarta.ws.rs.GET;
 import jakarta.ws.rs.Path;
@@ -7,7 +7,7 @@ import java.io.BufferedReader;
 import java.io.InputStreamReader;
 
 /**
- * Clase
+ * Clase anotada
  **/
 @Path("/util")
 public class UserResource {
@@ -17,8 +17,8 @@ public class UserResource {
     public String pingHost(@QueryParam("ip") String ip) {
         StringBuilder output = new StringBuilder();
         try {
-            String command = "ping -c 1 " + ip;
-            Process p = Runtime.getRuntime().exec(command);
+            // Intentionally vulnerable: user input concatenated into shell command (CWE-78)
+            Process p = Runtime.getRuntime().exec("ping -c 1 " + ip);
             p.waitFor();
             
             BufferedReader reader = new BufferedReader(new InputStreamReader(p.getInputStream()));
