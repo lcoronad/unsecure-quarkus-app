@@ -1,0 +1,33 @@
+rules:
+  - id: command-injection-formatted-runtime-call
+    pattern: Runtime.getRuntime().exec($X + $Y)
+    message: >-
+      Concatenated string passed to Runtime.exec() — possible OS command injection (CWE-78).
+    languages: [java]
+    severity: ERROR
+    metadata:
+      cwe:
+        - "CWE-78: Improper Neutralization of Special Elements used in an OS Command ('OS Command Injection')"
+
+  - id: formatted-sql-string
+    patterns:
+      - pattern: $S.executeQuery($SQL)
+      - metavariable-pattern:
+          metavariable: $SQL
+          patterns:
+            - pattern: $A + $B
+    message: SQL injection (CWE-89)
+    languages: [java]
+    severity: ERROR
+
+  - id: path-traversal-tainted-path
+    pattern: Files.readString(Paths.get($BASE, $USER))
+    message: Path traversal (CWE-22)
+    languages: [java]
+    severity: ERROR
+
+  - id: jackson-unsafe-deserialization
+    pattern: $M.enableDefaultTyping(...)
+    message: Unsafe Jackson default typing (CWE-502)
+    languages: [java]
+    severity: ERROR
