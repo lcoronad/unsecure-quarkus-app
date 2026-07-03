@@ -2,7 +2,7 @@ rules:
   - id: command-injection-formatted-runtime-call
     pattern: Runtime.getRuntime().exec($X + $Y)
     message: >-
-      Concatenated string passed to Runtime.exec() — possible OS command injection (CWE-78).
+      Concatenated string passed to Runtime.exec() - possible OS command injection (CWE-78).
     languages: [java]
     severity: ERROR
     metadata:
